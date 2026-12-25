@@ -1,0 +1,8 @@
+{
+  "name": "M4nga Dub AI",
+  "short_name": "M4nga Dub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#ffffff"
+}
