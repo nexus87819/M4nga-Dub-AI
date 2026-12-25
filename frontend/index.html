@@ -1,1 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="M4nga Dub AI — mobile-first video dubbing studio">
+  <title>M4nga Dub AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--ink:#172033;--muted:#687386;--line:#e6eaf0;--blue:#2864e8;--blue2:#174ac0;--soft:#f4f7fc;--green:#16834b;--red:#c43d3d}
+    *{box-sizing:border-box} body{margin:0;background:#f7f9fc;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{max-width:760px;margin:auto;padding:18px 15px 44px}
+    header{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
+    .logo{width:43px;height:43px;border-radius:13px;background:var(--blue);display:grid;place-items:center;color:white;font-weight:850;font-size:17px;letter-spacing:-1px}
+    h1{font-size:20px;line-height:1.2;margin:0} .sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .pill{margin-left:auto;border:1px solid #cfe0ff;color:#1d55c7;background:#f1f6ff;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:700}
+    .hero{margin-bottom:18px} .hero h2{font-size:25px;line-height:1.2;margin:0 0 7px;letter-spacing:-.6px}.hero p{color:var(--muted);margin:0}
+    .card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 3px 14px rgba(25,45,80,.035)}
+    .card h3{font-size:15px;margin:0 0 12px}.hint{color:var(--muted);font-size:12px}
+    .drop{border:1.5px dashed #b9c9e6;background:#fbfdff;border-radius:14px;padding:25px 13px;text-align:center}
+    .upload-icon{font-size:29px;color:var(--blue);line-height:1;margin-bottom:8px}
+    .drop strong{display:block;font-size:14px}.drop p{font-size:12px;color:var(--muted);margin:5px 0 13px}
+    button,.file-button{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:12px 16px;font:700 14px system-ui;cursor:pointer;display:inline-block;text-align:center}
+    button:active,.file-button:active{background:var(--blue2)} button:disabled{opacity:.45;cursor:not-allowed}
+    input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+    .file-info{display:none;margin-top:12px;padding:10px;background:#f4f7fc;border-radius:10px;text-align:left;font-size:12px;overflow-wrap:anywhere}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#465166}
+    select,input[type=url]{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:10px;background:white;color:var(--ink);font:14px system-ui;min-width:0}
+    .voice{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px}.voice strong{display:block;font-size:13px}.voice span{font-size:12px;color:var(--muted)}
+    .notice{background:#fff9e9;border:1px solid #f1dfac;color:#765717;border-radius:12px;padding:12px;font-size:12px;margin-top:13px}
+    .actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}.secondary{background:#edf2fb;color:#24416f}
+    .status{padding:12px;border-radius:11px;background:#f3f6fb;font-size:13px;margin-top:12px;overflow-wrap:anywhere}.status.ok{background:#edfaf2;color:#17683d}.status.err{background:#fff0f0;color:#a52e2e}
+    .progress{height:7px;background:#e8edf5;border-radius:8px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:var(--blue);transition:width .25s}
+    footer{text-align:center;color:#8791a2;font-size:11px;padding:16px 8px}
+    @media(min-width:620px){.wrap{padding:28px 22px 50px}.hero h2{font-size:30px}.card{padding:20px}.actions{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="logo">M4</div>
+    <div><h1>M4nga Dub AI</h1><div class="sub">AI VIDEO DUBBING STUDIO</div></div>
+    <div class="pill">PHASE 1</div>
+  </header>
 
+  <section class="hero">
+    <h2>Dub your videos into Hindi.</h2>
+    <p>A simple workspace for preparing your video dubbing job.</p>
+  </section>
+
+  <section class="card">
+    <h3>1. Choose your video</h3>
+    <div class="drop">
+      <div class="upload-icon">⇧</div>
+      <strong>Select an MP4 video</strong>
+      <p>Choose a video stored on your Android phone.</p>
+      <label class="file-button" for="videoFile">Choose video</label>
+      <input id="videoFile" type="file" accept="video/mp4,video/*">
+      <div id="fileInfo" class="file-info"></div>
+    </div>
+    <div class="hint" style="margin-top:10px">For this first interface preview, choose a short test clip. Large and multi-hour uploads need a separate storage/worker setup.</div>
+  </section>
+
+  <section class="card">
+    <h3>2. Language settings</h3>
+    <div class="grid">
+      <div class="field"><label for="sourceLang">Original language</label><select id="sourceLang"><option value="en">English</option></select></div>
+      <div class="field"><label for="targetLang">Dub language</label><select id="targetLang"><option value="hi">Hindi</option></select></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>3. Voice preferences</h3>
+    <div class="voice"><strong>♂ Natural Hindi male</strong><span>For male speakers and narration</span></div>
+    <div class="voice"><strong>♀ Natural Hindi female</strong><span>For female speakers</span></div>
+    <div class="notice">Voice generation and automatic speaker assignment are planned for a later phase. These selections are preferences only in Phase 1.</div>
+  </section>
+
+  <section class="card">
+    <h3>4. Connect your API</h3>
+    <div class="field"><label for="apiUrl">Backend URL</label><input id="apiUrl" type="url" value="https://m4nga-dub-ai.onrender.com" placeholder="https://your-service.onrender.com"></div>
+    <div class="hint" style="margin-top:7px">Your Render backend address. It is saved only in this page while it remains open.</div>
+    <div class="actions">
+      <button id="healthBtn" class="secondary" type="button">Check connection</button>
+      <button id="createBtn" type="button" disabled>Create dubbing job</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Choose a video to enable job creation.</div>
+    <div class="progress"><div id="progressBar" class="bar"></div></div>
+  </section>
+
+  <section class="card">
+    <h3>5. Job details</h3>
+    <div class="hint">After a job is created, its ID and status will appear here. Starting a job may not produce a dubbed video until the AI processing engine is installed.</div>
+    <div id="jobInfo" class="status">No job created yet.</div>
+    <div class="actions">
+      <button id="refreshBtn" class="secondary" type="button" disabled>Refresh job status</button>
+      <button id="downloadBtn" class="secondary" type="button" disabled>Download result</button>
+    </div>
+  </section>
+  <footer>M4nga Dub AI · Phase 1 interface · Built for Android</footer>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let selectedFile = null, jobId = null;
+  const api = () => $('apiUrl').value.trim().replace(/\/+$/, '');
+  const status = (msg, kind='') => { $('status').className = 'status '+kind; $('status').textContent = msg; };
+  const jobMessage = msg => $('jobInfo').textContent = msg;
+  $('videoFile').addEventListener('change', e => {
+    selectedFile = e.target.files && e.target.files[0] || null;
+    if (!selectedFile) { $('fileInfo').style.display='none'; $('createBtn').disabled=true; return; }
+    $('fileInfo').style.display='block';
+    $('fileInfo').textContent = selectedFile.name + ' · ' + (selectedFile.size/1024/1024).toFixed(1) + ' MB';
+    $('createBtn').disabled = false;
+    status('Video selected. Check the backend connection, then create a job.');
+  });
+  $('healthBtn').addEventListener('click', async () => {
+    status('Checking backend…');
+    try {
+      const r = await fetch(api()+'/api/health');
+      if (!r.ok) throw new Error('HTTP '+r.status);
+      const data = await r.json();
+      status('Connected · '+(data.name || 'API')+' · '+(data.engine || 'engine status unknown'), 'ok');
+    } catch(err) { status('Connection failed: '+err.message+'. Check the URL and backend availability.', 'err'); }
+  });
+  $('createBtn').addEventListener('click', async () => {
+    if (!selectedFile) return;
+    status('Creating job…');
+    $('createBtn').disabled = true;
+    try {
+      // The current starter API contract accepts a job request. Upload support depends on backend implementation.
+      const body = new FormData();
+      body.append('file', selectedFile);
+      body.append('source_language', $('sourceLang').value);
+      body.append('target_language', $('targetLang').value);
+      const r = await fetch(api()+'/api/jobs', {method:'POST', body});
+      const raw = await r.text();
+      let data; try { data = JSON.parse(raw); } catch { data = {detail:raw}; }
+      if (!r.ok) throw new Error(data.detail || data.message || 'HTTP '+r.status);
+      jobId = data.id || data.job_id || data.jid || (data.job && (data.job.id || data.job.jid));
+      if (!jobId) throw new Error('API responded, but no job ID was returned. The backend request format may need adjustment.');
+      jobMessage('Job ID: '+jobId);
+      $('refreshBtn').disabled = false;
+      $('downloadBtn').disabled = false;
+      status('Job created. Check status below.', 'ok');
+    } catch(err) {
+      status('Could not create job: '+err.message+'. The starter API may require a JSON request rather than a video upload; this is not a working dubbing engine yet.', 'err');
+      $('createBtn').disabled = false;
+    }
+  });
+  $('refreshBtn').addEventListener('click', async () => {
+    if (!jobId) return;
+    try {
+      const r = await fetch(api()+'/api/jobs/'+encodeURIComponent(jobId));
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.detail || 'HTTP '+r.status);
+      jobMessage(JSON.stringify(data, null, 2));
+      status('Job status refreshed.', 'ok');
+    } catch(err) { status('Status check failed: '+err.message, 'err'); }
+  });
+  $('downloadBtn').addEventListener('click', () => {
+    if (!jobId) return;
+    window.open(api()+'/api/jobs/'+encodeURIComponent(jobId)+'/download', '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
