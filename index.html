@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f20">
+<title>M4nga Dub AI</title>
+<style>
+:root{color-scheme:dark;--bg:#080f20;--panel:#111d33;--line:#243653;--blue:#2878ff;--muted:#a8b7ce}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#080f20,#101b31);font:16px system-ui;color:#f4f7ff}
+main{max-width:720px;margin:auto;padding:22px 16px 48px}.brand{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:26px;margin:0}.tag{font-size:12px;color:#8fc0ff;border:1px solid #31588c;padding:5px 9px;border-radius:30px}
+.hero{margin:22px 0;padding:24px;border-radius:20px;background:radial-gradient(circle at 85% 10%,#244b88,#13233f 45%,#101a2d);border:1px solid #2b456b}
+.hero h2{font-size:28px;line-height:1.15;margin:0 0 8px}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.card{background:#111d33;border:1px solid var(--line);padding:18px;border-radius:16px;margin:14px 0}
+label{display:block;font-weight:650;margin:12px 0 7px}input,select,button{font:inherit;width:100%;border-radius:11px;padding:13px;border:1px solid #344967;background:#0b1629;color:white}
+input[type=file]{padding:12px}button{background:var(--blue);border:0;font-weight:750;margin-top:14px}button:disabled{opacity:.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{white-space:pre-wrap;background:#0b1629;border:1px solid #263b5a;padding:13px;border-radius:12px;margin-top:14px;font-size:14px}
+.small{font-size:12px;color:var(--muted)}.steps{padding-left:20px;color:#d8e4f6;line-height:1.8}
+</style>
+</head>
+<body><main>
+<div class="brand"><h1>⚡ M4nga Dub AI</h1><span class="tag">OPEN-SOURCE STARTER</span></div>
+<section class="hero"><h2>Turn your video into Hindi</h2><div class="muted">Multi-character dubbing workflow for manhwa recaps and long-form videos.</div></section>
+<section class="card">
+<label for="server">Server address</label>
+<input id="server" value="" placeholder="https://your-server.example" autocomplete="url">
+<div class="small">Enter the address where the M4nga Dub AI backend is deployed.</div>
+<label for="video">Choose your video</label><input id="video" type="file" accept="video/*">
+<div class="row">
+<div><label for="lang">Output language</label><select id="lang"><option>Hindi</option></select></div>
+<div><label for="voices">Character voices</label><select id="voices"><option value="multi">Multiple character voices</option></select></div>
+</div>
+<label for="style">Voice style</label><select id="style"><option>Cinematic narration</option><option>Natural conversational</option></select>
+<button id="upload">Upload video</button>
+<button id="start" disabled>Prepare Hindi dubbing</button>
+<div id="status" class="status">Waiting for video upload.</div>
+<a id="download" hidden style="color:#8fc0ff;display:block;margin-top:14px" href="#">Download Hindi MP4</a>
+</section>
+<section class="card"><b>How it works</b><ol class="steps"><li>Upload your MP4.</li><li>Detect different speakers.</li><li>Translate dialogue into Hindi.</li><li>Assign separate Hindi voices to characters.</li><li>Export the dubbed video.</li></ol>
+<p class="small">The included backend is an upload/API starter. The AI model worker must be installed on the server before dubbing can run. Four-hour videos require substantial server resources.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let job=null;
+function base(){return $('server').value.trim().replace(/\/+$/,'')}
+$('upload').onclick=async()=>{
+ const f=$('video').files[0]; if(!f)return $('status').textContent='Choose a video first.';
+ if(!base())return $('status').textContent='Enter your deployed backend server address.';
+ $('upload').disabled=true;$('status').textContent='Uploading… keep this page open.';
+ try{const fd=new FormData();fd.append('file',f);const r=await fetch(base()+'/api/jobs',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw Error(d.detail||'Upload failed');job=d.id;$('status').textContent=`Upload complete: ${d.filename}\nJob ID: ${job}\nNext: prepare dubbing.`;$('start').disabled=false}
+ catch(e){$('status').textContent='Error: '+e.message}
+ finally{$('upload').disabled=false}
+};
+$('start').onclick=async()=>{
+ if(!job)return;$('start').disabled=true;
+ try{const r=await fetch(base()+'/api/jobs/'+job+'/start',{method:'POST'});const d=await r.json();$('status').textContent=d.message+'\nStatus: '+d.status}
+ catch(e){$('status').textContent='Error: '+e.message}
+ finally{$('start').disabled=false}
+};
+</script></body></html>
